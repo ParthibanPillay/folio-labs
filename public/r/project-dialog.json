@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "project-dialog",
+  "title": "Project Dialog",
+  "description": "Project details in an accessible modal built on the native dialog element.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/project-dialog.tsx",
+      "content": "\"use client\";\n\nimport { useId, useRef, useState, type ReactNode } from \"react\";\nimport { AnimatePresence, MotionConfig, motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nconst button =\n  \"rounded-md border border-border px-3 py-1.5 text-sm pointer-coarse:min-h-11 text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\";\n\nexport function ProjectDialog({\n  title,\n  children,\n  triggerLabel = \"View details\",\n  className,\n}: {\n  title: string;\n  children: ReactNode;\n  triggerLabel?: string;\n  className?: string;\n}) {\n  const ref = useRef<HTMLDialogElement>(null);\n  const titleId = useId();\n  const [open, setOpen] = useState(false);\n\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <style href=\"folio-dialog\" precedence=\"default\">\n        {\"html:has(.folio-dialog[open]) { overflow: hidden }\"}\n      </style>\n      <button\n        type=\"button\"\n        aria-haspopup=\"dialog\"\n        className={button}\n        onClick={() => {\n          ref.current?.showModal();\n          setOpen(true);\n        }}\n      >\n        {triggerLabel}\n      </button>\n\n      {/* The <dialog> stays open until the exit animation ends, then close() returns focus */}\n      <dialog\n        ref={ref}\n        aria-labelledby={titleId}\n        className=\"folio-dialog m-auto w-[min(32rem,calc(100%-2rem))] bg-transparent p-0 backdrop:bg-black/50\"\n        onCancel={(e) => {\n          e.preventDefault();\n          setOpen(false);\n        }}\n        onClose={() => setOpen(false)}\n        onClick={(e) => {\n          // the panel fills the dialog, so this target means the backdrop\n          if (e.target === e.currentTarget) setOpen(false);\n        }}\n      >\n        <AnimatePresence onExitComplete={() => ref.current?.close()}>\n          {open && (\n            <motion.div\n              initial={{ opacity: 0, y: 16 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={{ opacity: 0, y: 16 }}\n              transition={{ duration: 0.2 }}\n              className={cn(\"rounded-lg border border-border bg-card p-6 text-card-foreground\", className)}\n            >\n              <h2 id={titleId} className=\"text-xl font-semibold\">\n                {title}\n              </h2>\n              <div className=\"mt-3 text-sm text-muted-foreground\">{children}</div>\n              <button type=\"button\" autoFocus className={cn(button, \"mt-6\")} onClick={() => setOpen(false)}>\n                Close\n              </button>\n            </motion.div>\n          )}\n        </AnimatePresence>\n      </dialog>\n    </MotionConfig>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

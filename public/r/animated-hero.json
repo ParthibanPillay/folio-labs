@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-hero",
+  "title": "Animated Hero",
+  "description": "An intro section with a headline that reveals word by word.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/animated-hero.tsx",
+      "content": "\"use client\";\n\nimport { Fragment } from \"react\";\nimport { MotionConfig, motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nconst container = { visible: { transition: { staggerChildren: 0.08 } } };\nconst item = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } };\n\nexport function AnimatedHero({\n  title,\n  subtitle,\n  actions = [],\n  as: Heading = \"h1\",\n  className,\n}: {\n  title: string;\n  subtitle?: string;\n  actions?: { label: string; href: string }[];\n  as?: \"h1\" | \"h2\";\n  className?: string;\n}) {\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <motion.div\n        className={cn(\"py-12\", className)}\n        variants={container}\n        initial=\"hidden\"\n        animate=\"visible\"\n      >\n        <Heading className=\"text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl\">\n          {title.split(\" \").map((word, i) => (\n            // real spaces between spans, so screen readers and wrapping behave\n            <Fragment key={i}>\n              <motion.span className=\"inline-block\" variants={item}>\n                {word}\n              </motion.span>{\" \"}\n            </Fragment>\n          ))}\n        </Heading>\n        {subtitle && (\n          <motion.p className=\"mt-4 text-lg text-muted-foreground\" variants={item}>\n            {subtitle}\n          </motion.p>\n        )}\n        {actions.length > 0 && (\n          <motion.div className=\"mt-8 flex flex-wrap gap-3\" variants={item}>\n            {actions.map((action, i) => (\n              <a\n                key={action.href}\n                href={action.href}\n                className={cn(\n                  \"inline-flex items-center rounded-md px-4 py-2 text-sm pointer-coarse:min-h-11 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                  i === 0\n                    ? \"bg-primary text-primary-foreground\"\n                    : \"border border-border text-foreground hover:bg-muted\",\n                )}\n              >\n                {action.label}\n              </a>\n            ))}\n          </motion.div>\n        )}\n      </motion.div>\n    </MotionConfig>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

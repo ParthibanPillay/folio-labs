@@ -1,0 +1,146 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "folio-labs",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "navbar",
+      "type": "registry:component",
+      "title": "Navbar",
+      "description": "A floating navbar with theme toggle, mobile menu and hide on scroll.",
+      "dependencies": [
+        "motion",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/navbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "animated-hero",
+      "type": "registry:component",
+      "title": "Animated Hero",
+      "description": "An intro section with a headline that reveals word by word.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/animated-hero.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "experience-timeline",
+      "type": "registry:component",
+      "title": "Experience Timeline",
+      "description": "A semantic work history list that reveals on scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/experience-timeline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skills-marquee",
+      "type": "registry:component",
+      "title": "Skills Marquee",
+      "description": "A looping row of skills with a pause button, animated in CSS.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/skills-marquee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "project-grid",
+      "type": "registry:component",
+      "title": "Project Grid",
+      "description": "A filterable project grid with animated layout changes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/project-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "project-dialog",
+      "type": "registry:component",
+      "title": "Project Dialog",
+      "description": "Project details in an accessible modal built on the native dialog element.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/project-dialog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:component",
+      "title": "Contact Form",
+      "description": "A validated contact form with accessible errors. Bring your own submit handler.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/contact-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shine-card",
+      "type": "registry:component",
+      "title": "Shine Card",
+      "description": "A card with an optional thumbnail and a light sweep on hover.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/shine-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skills-marquee",
+  "title": "Skills Marquee",
+  "description": "A looping row of skills with a pause button, animated in CSS.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/skills-marquee.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function SkillsMarquee({\n  skills,\n  duration = 20,\n  className,\n}: {\n  skills: string[];\n  duration?: number;\n  className?: string;\n}) {\n  const [paused, setPaused] = useState(false);\n\n  return (\n    <div className={cn(\"group\", className)} data-paused={paused}>\n      {/* React 19 hoists and dedupes this, so no global CSS to install */}\n      <style href=\"folio-marquee\" precedence=\"default\">\n        {\"@keyframes folio-marquee { to { transform: translateX(-100%) } }\"}\n      </style>\n\n      <div className=\"flex overflow-hidden\">\n        {/* two copies make the loop seamless; the second is decorative */}\n        {[false, true].map((copy) => (\n          <ul\n            key={String(copy)}\n            aria-hidden={copy || undefined}\n            style={{ animationDuration: `${duration}s` }}\n            className={cn(\n              \"flex min-w-full shrink-0 justify-around gap-3 pr-3\",\n              \"animate-[folio-marquee_20s_linear_infinite] group-hover:[animation-play-state:paused] group-data-[paused=true]:[animation-play-state:paused]\",\n              \"motion-reduce:min-w-0 motion-reduce:shrink motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-start\",\n              copy && \"motion-reduce:hidden\",\n            )}\n          >\n            {skills.map((skill) => (\n              <li\n                key={skill}\n                className=\"rounded-full border border-border px-4 py-1.5 text-sm whitespace-nowrap text-foreground\"\n              >\n                {skill}\n              </li>\n            ))}\n          </ul>\n        ))}\n      </div>\n\n      <button\n        type=\"button\"\n        onClick={() => setPaused(!paused)}\n        className=\"mt-3 rounded-md border border-border px-3 py-1 text-xs pointer-coarse:min-h-11 text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:hidden\"\n      >\n        {paused ? \"Play\" : \"Pause\"} animation\n      </button>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

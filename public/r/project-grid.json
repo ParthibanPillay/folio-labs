@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "project-grid",
+  "title": "Project Grid",
+  "description": "A filterable project grid with animated layout changes.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/project-grid.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, MotionConfig, motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type Project = {\n  title: string;\n  description: string;\n  tags: string[];\n  href?: string;\n};\n\nexport function ProjectGrid({\n  projects,\n  className,\n}: {\n  projects: Project[];\n  className?: string;\n}) {\n  const [active, setActive] = useState(\"All\");\n  const filters = [\"All\", ...new Set(projects.flatMap((p) => p.tags))];\n  const visible =\n    active === \"All\" ? projects : projects.filter((p) => p.tags.includes(active));\n\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <div className={cn(\"@container\", className)}>\n        <div role=\"group\" aria-label=\"Filter projects\" className=\"flex flex-wrap gap-2\">\n          {filters.map((filter) => (\n            <button\n              key={filter}\n              type=\"button\"\n              aria-pressed={active === filter}\n              onClick={() => setActive(filter)}\n              className=\"rounded-full border border-border px-3 py-1 text-sm pointer-coarse:min-h-11 pointer-coarse:min-w-11 text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground\"\n            >\n              {filter}\n            </button>\n          ))}\n        </div>\n        <p role=\"status\" className=\"sr-only\">\n          {visible.length} projects shown\n        </p>\n\n        <ul className=\"relative mt-6 grid gap-4 @lg:grid-cols-2 @3xl:grid-cols-3\">\n          <AnimatePresence initial={false} mode=\"popLayout\">\n            {visible.map((project) => (\n              <motion.li\n                key={project.title}\n                layout\n                initial={{ opacity: 0, scale: 0.95 }}\n                animate={{ opacity: 1, scale: 1 }}\n                exit={{ opacity: 0, scale: 0.95 }}\n                className=\"rounded-lg border border-border bg-card p-4 text-card-foreground\"\n              >\n                <h3 className=\"font-medium\">\n                  {project.href ? (\n                    <a href={project.href} className=\"underline underline-offset-4\">\n                      {project.title}\n                    </a>\n                  ) : (\n                    project.title\n                  )}\n                </h3>\n                <p className=\"mt-2 text-sm text-muted-foreground\">{project.description}</p>\n                <p className=\"mt-3 text-xs text-muted-foreground\">{project.tags.join(\" · \")}</p>\n              </motion.li>\n            ))}\n          </AnimatePresence>\n        </ul>\n      </div>\n    </MotionConfig>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}
