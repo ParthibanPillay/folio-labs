@@ -171,6 +171,21 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "github-activity",
+      "type": "registry:component",
+      "title": "GitHub Activity",
+      "description": "A blue contribution grid with year and month filters.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/github-activity.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

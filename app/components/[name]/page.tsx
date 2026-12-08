@@ -43,7 +43,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         <pre tabIndex={0} className={code}>{`npx shadcn@latest add ${siteUrl}/r/${name}.json`}</pre>
         {demo.setup && (
           <>
-            <p className="my-3 text-sm text-muted-foreground">Then add the provider to your root layout:</p>
+            <p className="my-3 text-sm text-muted-foreground">{demo.setupNote ?? "Then add the provider to your root layout:"}</p>
             <pre tabIndex={0} className={code}>{demo.setup}</pre>
           </>
         )}

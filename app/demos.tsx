@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ContactDemo } from "@/app/contact-demo";
 import { AboutBento } from "@/registry/about-bento";
 import { Footer } from "@/registry/footer";
+import { GithubActivity } from "@/registry/github-activity";
 import { Navbar } from "@/registry/navbar";
 import { AnimatedHero } from "@/registry/animated-hero";
 import { ExperienceTimeline } from "@/registry/experience-timeline";
@@ -10,8 +11,52 @@ import { ProjectGrid } from "@/registry/project-grid";
 import { ShineCard } from "@/registry/shine-card";
 import { SkillsMarquee } from "@/registry/skills-marquee";
 
+// fixed sample data, so server and browser render the same grid
+const contributions = Array.from(
+  { length: (Date.UTC(2026, 11, 9) - Date.UTC(2024, 0, 1)) / 86_400_000 },
+  (_, i) => ({
+    date: new Date(Date.UTC(2024, 0, 1 + i)).toISOString().slice(0, 10),
+    count: Math.max(0, ((Math.imul((i + 1) ^ ((i + 1) << 7), 2654435761) >>> 11) % 17) - 7),
+  }),
+);
+
+const githubSetup = `// lib/github.ts: run on the server only, with GITHUB_TOKEN in .env.local
+export async function getContributions(login: string) {
+  async function queryUser(query: string) {
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: { Authorization: \`Bearer \${process.env.GITHUB_TOKEN}\` },
+      body: JSON.stringify({ query, variables: { login } }),
+      cache: "force-cache",
+      next: { revalidate: 86400 }, // refresh once a day
+    });
+    const { data, errors } = await res.json();
+    if (!data?.user) throw new Error(errors?.[0]?.message ?? "GitHub request failed");
+    return data.user;
+  }
+
+  const { contributionsCollection } = await queryUser(
+    "query($login: String!) { user(login: $login) { contributionsCollection { contributionYears } } }",
+  );
+  const fields = contributionsCollection.contributionYears.map(
+    (y: number) =>
+      \`y\${y}: contributionsCollection(from: "\${y}-01-01T00:00:00Z", to: "\${y}-12-31T23:59:59Z") { contributionCalendar { weeks { contributionDays { date contributionCount } } } }\`,
+  );
+  const user = await queryUser(\`query($login: String!) { user(login: $login) { \${fields.join(" ")} } }\`);
+
+  type Week = { contributionDays: { date: string; contributionCount: number }[] };
+  return Object.values(user as Record<string, { contributionCalendar: { weeks: Week[] } }>).flatMap((year) =>
+    year.contributionCalendar.weeks.flatMap((week) =>
+      week.contributionDays.map((day) => ({ date: day.date, count: day.contributionCount })),
+    ),
+  );
+}
+
+// in a server component
+<GithubActivity data={await getContributions("your-username")} />`;
+
 // one entry per registry.json item, keyed by name
-export const demos: Record<string, { preview: ReactNode; props: [string, string, string][]; setup?: string }> = {
+export const demos: Record<string, { preview: ReactNode; props: [string, string, string][]; setup?: string; setupNote?: string }> = {
   navbar: {
     preview: (
       // translate-0 keeps the fixed navbar inside the preview box
@@ -169,6 +214,15 @@ export const demos: Record<string, { preview: ReactNode; props: [string, string,
       ["links", "{ label, href }[]", "Social or site links."],
       ["note", "string", "Copyright or sign-off line, including the year."],
       ["className", "string", "Extra classes for the footer."],
+    ],
+  },
+  "github-activity": {
+    preview: <GithubActivity data={contributions} />,
+    setupNote: "Then load your contributions from GitHub. The token needs no extra scopes for public data:",
+    setup: githubSetup,
+    props: [
+      ["data", "{ date, count }[]", 'One entry per day, with dates as "YYYY-MM-DD". Missing days count as zero. This demo uses made-up data.'],
+      ["className", "string", "Extra classes for the card."],
     ],
   },
 };
