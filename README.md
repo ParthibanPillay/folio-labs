@@ -2,6 +2,7 @@
 
 <!-- badges:start -->
 [![Website](https://img.shields.io/badge/website-live-2563eb)](https://foliolabs-ui.vercel.app) ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white) ![Motion](https://img.shields.io/badge/Motion-FFF312?logo=framer&logoColor=black) ![shadcn registry](https://img.shields.io/badge/shadcn-registry-000000?logo=shadcnui&logoColor=white)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 <!-- badges:end -->
 
 Accessible, animated components for **developer portfolios**, installed with the shadcn CLI.
