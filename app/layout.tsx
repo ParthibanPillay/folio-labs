@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { SiteNavbar } from "./site-navbar";
-import { Analytics } from "@vercel/Analytics/next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteNavbar />
           {children}
         </ThemeProvider>
+        <Analytics/>
       </body>
     </html>
   );
