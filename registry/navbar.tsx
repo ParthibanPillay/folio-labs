@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type ElementType } from "react";
+import { useId, useRef, useState, type ElementType, type ReactNode } from "react";
 import { MotionConfig, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
@@ -20,7 +20,7 @@ export function Navbar({
   hideOnScroll = true,
   className,
 }: {
-  brand: string;
+  brand: ReactNode;
   links: NavLink[];
   activeHref?: string;
   githubHref?: string;

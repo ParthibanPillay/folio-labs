@@ -141,6 +141,36 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "about-bento",
+      "type": "registry:component",
+      "title": "About Bento",
+      "description": "A grid of tiles for bio, location, local time and current focus.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/about-bento.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:component",
+      "title": "Footer",
+      "description": "Social links, a note and a back to top link.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/footer.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

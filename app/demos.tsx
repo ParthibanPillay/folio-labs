@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { ContactDemo } from "@/app/contact-demo";
+import { AboutBento } from "@/registry/about-bento";
+import { Footer } from "@/registry/footer";
 import { Navbar } from "@/registry/navbar";
 import { AnimatedHero } from "@/registry/animated-hero";
 import { ExperienceTimeline } from "@/registry/experience-timeline";
@@ -27,7 +29,7 @@ export const demos: Record<string, { preview: ReactNode; props: [string, string,
 // add suppressHydrationWarning to <html>
 <ThemeProvider attribute="class">{children}</ThemeProvider>`,
     props: [
-      ["brand", "string", "Name linking to the home page."],
+      ["brand", "ReactNode", "Name or logo linking to the home page."],
       ["links", "{ label, href }[]", "Navigation links."],
       ["activeHref", "string", "The href of the current link."],
       ["githubHref", "string", "Shows a GitHub link when set."],
@@ -133,6 +135,40 @@ export const demos: Record<string, { preview: ReactNode; props: [string, string,
       ["href", "string", "Makes the whole card a link."],
       ["linkAs", "ElementType", 'Link component, such as Next.js Link. Defaults to "a".'],
       ["className", "string", "Extra classes for the card."],
+    ],
+  },
+  "about-bento": {
+    preview: (
+      <AboutBento
+        bio="I build interfaces that stay fast and usable on any device."
+        location="Lisbon, Portugal"
+        timeZone="Europe/Lisbon"
+        focus="Rebuilding a design system with accessible defaults."
+      />
+    ),
+    props: [
+      ["bio", "string", "Short introduction."],
+      ["location", "string", "Shows a location tile when set."],
+      ["timeZone", "string", 'IANA name such as "Europe/Lisbon". Shows the local time there.'],
+      ["focus", "string", "What you are working on now."],
+      ["className", "string", "Extra classes for the grid."],
+    ],
+  },
+  footer: {
+    preview: (
+      <Footer
+        note="© 2026 Jane Doe"
+        links={[
+          { label: "GitHub", href: "#github" },
+          { label: "LinkedIn", href: "#linkedin" },
+          { label: "Email", href: "#email" },
+        ]}
+      />
+    ),
+    props: [
+      ["links", "{ label, href }[]", "Social or site links."],
+      ["note", "string", "Copyright or sign-off line, including the year."],
+      ["className", "string", "Extra classes for the footer."],
     ],
   },
 };

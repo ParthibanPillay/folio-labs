@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer",
+  "title": "Footer",
+  "description": "Social links, a note and a back to top link.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/footer.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\nconst link =\n  \"inline-flex items-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11\";\n\nexport function Footer({\n  links,\n  note,\n  className,\n}: {\n  links: { label: string; href: string }[];\n  note?: string;\n  className?: string;\n}) {\n  return (\n    <footer className={cn(\"flex flex-wrap items-center justify-between gap-4 border-t border-border py-6 text-sm\", className)}>\n      {note && <p className=\"text-muted-foreground\">{note}</p>}\n      <nav aria-label=\"Footer\">\n        <ul className=\"flex flex-wrap gap-4\">\n          {links.map((item) => (\n            <li key={item.href}>\n              <a href={item.href} className={link}>\n                {item.label}\n              </a>\n            </li>\n          ))}\n        </ul>\n      </nav>\n      {/* \"#top\" scrolls to the top natively, no element or script needed */}\n      <a href=\"#top\" className={link}>\n        Back to top <span aria-hidden>&nbsp;↑</span>\n      </a>\n    </footer>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

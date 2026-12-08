@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "about-bento",
+  "title": "About Bento",
+  "description": "A grid of tiles for bio, location, local time and current focus.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/about-bento.tsx",
+      "content": "\"use client\";\n\nimport { useSyncExternalStore, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction everySecond(update: () => void) {\n  const timer = setInterval(update, 1000);\n  return () => clearInterval(timer);\n}\n\nfunction LocalTime({ timeZone }: { timeZone: string }) {\n  // empty on the server, so prerendered HTML never holds a stale time\n  const time = useSyncExternalStore(\n    everySecond,\n    () => new Intl.DateTimeFormat(undefined, { timeStyle: \"short\", timeZone }).format(new Date()),\n    () => \"\",\n  );\n  return <span className=\"tabular-nums\">{time || \" \"}</span>;\n}\n\nfunction Tile({ label, children, className }: { label: string; children: ReactNode; className?: string }) {\n  return (\n    <div className={cn(\"rounded-xl border border-border bg-card/60 p-5 text-card-foreground backdrop-blur-xl\", className)}>\n      <h3 className=\"text-sm text-muted-foreground\">{label}</h3>\n      <p className=\"mt-2 font-medium\">{children}</p>\n    </div>\n  );\n}\n\nexport function AboutBento({\n  bio,\n  location,\n  timeZone,\n  focus,\n  className,\n}: {\n  bio: string;\n  location?: string;\n  timeZone?: string;\n  focus?: string;\n  className?: string;\n}) {\n  return (\n    // dense flow lets small tiles fill the gaps when one is left out\n    <div className={cn(\"grid grid-flow-dense gap-4 sm:grid-cols-3\", className)}>\n      <Tile label=\"About\" className=\"sm:col-span-2\">{bio}</Tile>\n      {location && <Tile label=\"Location\">{location}</Tile>}\n      {timeZone && (\n        <Tile label=\"Local time\">\n          <LocalTime timeZone={timeZone} />\n        </Tile>\n      )}\n      {focus && <Tile label=\"Current focus\" className=\"sm:col-span-2\">{focus}</Tile>}\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}
