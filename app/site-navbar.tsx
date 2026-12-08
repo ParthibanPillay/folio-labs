@@ -18,16 +18,18 @@ const brand = (
   </span>
 );
 
+const githubHref = "https://github.com/ParthibanPillay/folio-labs";
+
 function ActiveNavbar() {
   const pathname = usePathname();
   const activeHref = pathname.startsWith("/components") ? "/components" : pathname;
-  return <Navbar brand={brand} links={links} activeHref={activeHref} linkAs={Link} />;
+  return <Navbar brand={brand} links={links} activeHref={activeHref} linkAs={Link} githubHref={githubHref} />;
 }
 
 // usePathname needs a Suspense boundary on prerendered dynamic routes
 export function SiteNavbar() {
   return (
-    <Suspense fallback={<Navbar brand={brand} links={links} linkAs={Link} />}>
+    <Suspense fallback={<Navbar brand={brand} links={links} linkAs={Link} githubHref={githubHref} />}>
       <ActiveNavbar />
     </Suspense>
   );

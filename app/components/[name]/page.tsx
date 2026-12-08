@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { demos } from "@/app/demos";
 import registry from "@/registry.json";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? registry.homepage;
 
 async function getSource(name: string) {
   "use cache";
@@ -40,6 +40,9 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
 
       <section>
         <h2 className="mb-3 text-xl font-semibold">Install</h2>
+        <p className="mb-3 text-sm text-muted-foreground">
+          In a project without shadcn, run <code>npx shadcn@latest init</code> first.
+        </p>
         <pre tabIndex={0} className={code}>{`npx shadcn@latest add ${siteUrl}/r/${name}.json`}</pre>
         {demo.setup && (
           <>

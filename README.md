@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# folio-labs
 
-## Getting Started
+Reusable components for developer portfolios, installed with the shadcn CLI.
 
-First, run the development server:
+**Live site:** https://foliolabs-ui.vercel.app
+
+## Install a component
+
+You need a React project with Tailwind CSS. If it doesn't use shadcn yet, set that up first:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx shadcn@latest init
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then add any component by name:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx shadcn@latest add https://foliolabs-ui.vercel.app/r/<name>.json
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Some components need extra setup. Their page on the live site shows it.
 
-## Learn More
+## Components
 
-To learn more about Next.js, take a look at the following resources:
+| Name | What it does |
+|---|---|
+| `navbar` | A floating navbar with theme toggle, mobile menu and hide on scroll. |
+| `animated-hero` | An intro section with a headline that reveals word by word. |
+| `experience-timeline` | A semantic work history list that reveals on scroll. |
+| `skills-marquee` | A looping row of skills with a pause button, animated in CSS. |
+| `project-grid` | A filterable project grid with animated layout changes. |
+| `project-dialog` | Project details in an accessible modal built on the native dialog element. |
+| `contact-form` | A validated contact form with accessible errors. Bring your own submit handler. |
+| `shine-card` | A card with an optional thumbnail and a light sweep on hover. |
+| `about-bento` | A grid of tiles for bio, location, local time and current focus. |
+| `footer` | Social links, a note and a back to top link. |
+| `github-activity` | A blue contribution grid with year and month filters. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Develop
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm install
+pnpm dev              # http://localhost:3000
+pnpm registry:build   # run after changing anything in registry/
+pnpm lint
+pnpm build
+```
 
-## Deploy on Vercel
+To add a component:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create `registry/<name>.tsx`.
+2. Add an entry to `registry.json` and a demo to `app/demos.tsx`.
+3. Add 16:9 pictures at `public/thumbnails/<name>.png` and `<name>-dark.png`.
+4. Run `pnpm registry:build` and commit the files in `public/r/`.

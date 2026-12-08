@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "folio-labs",
-  "homepage": "http://localhost:3000",
+  "homepage": "https://foliolabs-ui.vercel.app",
   "items": [
     {
       "name": "navbar",
