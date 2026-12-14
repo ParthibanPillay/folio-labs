@@ -3,6 +3,7 @@ import path from "node:path";
 import { notFound } from "next/navigation";
 import { demos } from "@/app/demos";
 import registry from "@/registry.json";
+import { CopyBlock } from "@/app/copy-block";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? registry.homepage;
 
@@ -43,11 +44,11 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         <p className="mb-3 text-sm text-muted-foreground">
           In a project without shadcn, run <code>npx shadcn@latest init</code> first.
         </p>
-        <pre tabIndex={0} className={code}>{`npx shadcn@latest add ${siteUrl}/r/${name}.json`}</pre>
+        <CopyBlock className={code} text={`npx shadcn@latest add ${siteUrl}/r/${name}.json`} />
         {demo.setup && (
           <>
             <p className="my-3 text-sm text-muted-foreground">{demo.setupNote ?? "Then add the provider to your root layout:"}</p>
-            <pre tabIndex={0} className={code}>{demo.setup}</pre>
+            <CopyBlock className={code} text={demo.setup} />
           </>
         )}
       </section>
